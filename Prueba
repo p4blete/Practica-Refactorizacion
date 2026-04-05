@@ -1,0 +1,136 @@
+package prueba;
+
+import java.util.Scanner;
+
+public class Prueba {
+
+	public static void main(String[] args) {
+		
+		Scanner sc = new Scanner(System.in);
+		
+		int contador = 0;
+		int turno = 1;
+		
+		char[][] tablero = {{'-','-','-'},{'-','-','-'},{'-','-','-'}};
+		
+		
+		while(true)
+		{
+			//hola
+			mostrarTablero(tablero);
+			System.out.println("Dime la fila(0-2): ");
+			int fila = sc.nextInt();
+			
+			if (fila < 0 || fila >= tablero.length)
+			{
+				System.out.println("Error, esa fila no existe.");
+				continue;
+			}
+			
+			System.out.println("Dime la columna(0-2): ");
+			int columna = sc.nextInt();
+			
+			if (columna < 0 || columna >= tablero[fila].length)
+			{
+				System.out.println("Error, esa columna no existe.");
+				continue;
+			}
+			
+			char valor = tablero[fila][columna];
+			
+			if (valor != '-')
+			{
+				System.out.println("No puedes elegir esa casilla.");
+				continue;
+			}
+			
+			if (turno == 1)
+			{
+				tablero[fila][columna] = 'X';
+				boolean hayGanador = comprobarVictoria(tablero,turno);
+				if (hayGanador)
+				{
+					System.out.println("Ha ganado el jugador1.");
+					break;
+				}
+				turno = 2;
+			}
+			else
+			{
+				//hola
+				tablero[fila][columna] = 'O';
+				boolean hayGanador = comprobarVictoria(tablero,turno);
+				if (hayGanador)
+				{
+					System.out.println("Ha ganado el jugador2.");
+					break;
+				}
+				turno = 1;
+				
+			}
+			contador++;
+			
+			if (contador == 9)
+			{
+				System.out.println("Empate");
+			}
+		}
+		sc.close();
+	}
+
+	
+
+	private static boolean comprobarVictoria(char[][] tablero, int turno) {
+		
+		char mira = '-';
+		
+		if (turno == 1)
+		{
+			mira = 'X';
+		}
+		else
+		{
+			mira = 'O';
+		}
+		
+		for (int i = 0; i < 3; i++) {
+	        if (tablero[i][0] == mira && tablero[i][1] == mira && tablero[i][2] == mira) {
+	            return true;
+	        }
+	    }
+
+	    for (int j = 0; j < 3; j++) {
+	        if (tablero[0][j] == mira && tablero[1][j] == mira && tablero[2][j] == mira) {
+	            return true;
+	        }
+	    }
+
+	    if (tablero[0][0] == mira && tablero[1][1] == mira && tablero[2][2] == mira) {
+	        return true;
+	    }
+
+	    if (tablero[0][2] == mira && tablero[1][1] == mira && tablero[2][0] == mira) {
+	        return true;
+	    }
+
+	    return false;
+	}
+
+
+
+	private static void mostrarTablero(char[][] tablero) {
+		
+		for (int i = 0 ; i < tablero.length ; i++)
+		{
+			for ( int j = 0 ; j < tablero[i].length ; j++)
+			{
+				char valor = tablero[i][j];
+				System.out.print(valor + " ");
+			}
+			System.out.println();
+		}
+		
+		
+	}
+
+}
